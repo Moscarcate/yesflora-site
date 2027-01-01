@@ -4,7 +4,7 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>YesFlora — Vedic Astrology &amp; Chinese BaZi Four Pillars</title>
-  <meta name="description" content="Explore Indian Vedic Astrology (Jyotish) and Chinese BaZi (Four Pillars of Destiny) with a clean, dual-system overview and Day Master starter guide." />
+  <meta name="description" content="Explore Indian Vedic Astrology (Jyotish) and Chinese BaZi (Four Pillars of Destiny) with a clean, dual-system overview, Day Master calculator, and Vedic Birth Nakshatra Finder." />
   <style>
     :root {
       --bg: #f8f6f1;
@@ -81,8 +81,8 @@
     .nav-links {
       display: flex;
       align-items: center;
-      gap: 22px;
-      font-size: 0.95rem;
+      gap: 20px;
+      font-size: 0.94rem;
       color: var(--muted);
     }
 
@@ -151,13 +151,18 @@
       color: #ffffff;
     }
 
+    .btn-vedic {
+      background: var(--accent-vedic);
+      color: #ffffff;
+    }
+
     .btn-secondary {
       background: var(--surface);
       color: var(--ink);
       border-color: var(--border);
     }
 
-    /* Dual System Cards */
+    /* Sections & Cards */
     section {
       padding: 36px 0;
     }
@@ -171,7 +176,7 @@
     .section-sub {
       color: var(--muted);
       margin-bottom: 24px;
-      max-width: 700px;
+      max-width: 720px;
     }
 
     .grid-2 {
@@ -235,7 +240,7 @@
 
     .helper-controls {
       display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(210px, 1fr));
+      grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
       gap: 14px;
       margin: 18px 0;
       align-items: end;
@@ -250,7 +255,8 @@
     }
 
     select,
-    input[type="date"] {
+    input[type="date"],
+    input[type="time"] {
       width: 100%;
       padding: 10px 12px;
       border-radius: 8px;
@@ -305,6 +311,11 @@
       border-radius: 999px;
     }
 
+    .dm-pill-bazi {
+      color: var(--accent-bazi);
+      background: rgba(31, 78, 95, 0.12);
+    }
+
     .dm-forecast-label {
       font-size: 0.82rem;
       font-weight: 700;
@@ -321,7 +332,7 @@
     }
 
     .dm-note {
-      margin-top: 12px;
+      margin-top: 14px;
       font-size: 0.84rem;
       color: var(--muted);
     }
@@ -335,6 +346,77 @@
 
     .dm-error[hidden] {
       display: none;
+    }
+
+    /* Nakshatra & Dasha Result Comparison */
+    .nk-summary {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+      gap: 14px;
+      margin: 14px 0 18px;
+    }
+
+    .nk-stat {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 14px 16px;
+    }
+
+    .nk-stat-label {
+      font-size: 0.78rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+      color: var(--muted);
+      margin-bottom: 4px;
+    }
+
+    .nk-stat-value {
+      font-size: 1.15rem;
+      font-weight: 700;
+      color: var(--ink);
+    }
+
+    .nk-stat-sub {
+      font-size: 0.85rem;
+      color: var(--muted);
+      margin-top: 2px;
+    }
+
+    .compare-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+      gap: 16px;
+      margin-top: 16px;
+    }
+
+    .compare-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 20px;
+    }
+
+    .compare-card.vedic-side {
+      border-top: 4px solid var(--accent-vedic);
+    }
+
+    .compare-card.bazi-side {
+      border-top: 4px solid var(--accent-bazi);
+    }
+
+    .compare-card h4 {
+      font-size: 1.12rem;
+      margin: 6px 0 10px;
+      color: var(--ink);
+    }
+
+    .compare-card p {
+      font-size: 0.94rem;
+      line-height: 1.75;
+      color: var(--ink);
+      white-space: pre-line;
     }
 
     /* Footer */
@@ -355,8 +437,8 @@
 
     @media (max-width: 640px) {
       .nav-links {
-        gap: 14px;
-        font-size: 0.88rem;
+        gap: 12px;
+        font-size: 0.86rem;
       }
       .hero {
         padding-top: 44px;
@@ -375,14 +457,13 @@
   <header>
     <div class="container nav-inner">
       <a href="#" class="brand" aria-label="YesFlora Home">
-        <!-- YesFlora Geometric Compass & Flora Emblem -->
         <img src="logo.png?v=4" alt="YesFlora" class="brand-logo" />
         <span>Yesflora</span>
       </a>
 
       <nav class="nav-links" aria-label="Primary Navigation">
-        <a href="#vedic">Vedic Astrology</a>
-        <a href="#bazi">BaZi Four Pillars</a>
+        <a href="#vedic">Vedic</a>
+        <a href="#nakshatra-finder">Nakshatra</a>
         <a href="#day-master-calculator">Day Master</a>
         <a href="#overview-tool">Quick Guide</a>
       </nav>
@@ -400,8 +481,8 @@
           quiet reading, and future interactive tools.
         </p>
         <div class="btn-row">
+          <a href="#nakshatra-finder" class="btn btn-vedic">Vedic Nakshatra Finder</a>
           <a href="#day-master-calculator" class="btn btn-primary">BaZi Day Master Calculator</a>
-          <a href="#vedic" class="btn btn-secondary">Explore Vedic System</a>
         </div>
       </div>
     </section>
@@ -437,7 +518,7 @@
               pillars, centered on the Day Stem (Day Master) and Five Element dynamics.
             </p>
             <ul>
-              <li><strong>Day Master (日主):</strong> The core self element represented by the Day Pillar stem.</li>
+              <li><strong>Day Master:</strong> The core self element represented by the Day Pillar stem.</li>
               <li><strong>Five Elements:</strong> Wood, Fire, Earth, Metal, and Water in balance or tension.</li>
               <li><strong>Seasonal Strength:</strong> How the birth month sets the elemental climate.</li>
             </ul>
@@ -446,10 +527,102 @@
       </div>
     </section>
 
+    <!-- Vedic Birth Nakshatra Finder -->
+    <section id="nakshatra-finder">
+      <div class="container">
+        <div class="helper-box">
+          <span class="card-tag tag-vedic">Interactive Tool · 27 Lunar Mansions &amp; Vimshottari Dasha</span>
+          <h2 class="section-title">Vedic Birth Nakshatra Finder</h2>
+          <p class="section-sub" style="margin-bottom: 0;">
+            Enter your birth date, birth time, and birthplace time zone to look up your birth
+            <strong>Nakshatra (27 lunar mansions)</strong>, your current <strong>Vimshottari Dasha</strong>,
+            and a side-by-side comparison with your <strong>BaZi Day Master</strong>.
+          </p>
+
+          <div class="helper-controls">
+            <div>
+              <label for="nkBirthDate">Birth Date</label>
+              <input type="date" id="nkBirthDate" min="1900-01-01" max="2099-12-31" />
+            </div>
+            <div>
+              <label for="nkBirthTime">Birth Time (Local)</label>
+              <input type="time" id="nkBirthTime" value="12:00" />
+            </div>
+            <div>
+              <label for="nkTimezone">Birthplace Time Zone</label>
+              <select id="nkTimezone">
+                <option value="8" selected>Taipei / Hong Kong / Singapore (UTC+8)</option>
+                <option value="9">Tokyo / Seoul (UTC+9)</option>
+                <option value="7">Bangkok / Jakarta (UTC+7)</option>
+                <option value="5.5">India (UTC+5:30)</option>
+                <option value="0">London (UTC+0)</option>
+                <option value="1">Central Europe (UTC+1)</option>
+                <option value="-5">US Eastern (UTC-5)</option>
+                <option value="-8">US Pacific (UTC-8)</option>
+                <option value="10">Sydney (UTC+10)</option>
+              </select>
+            </div>
+            <div>
+              <button type="button" id="calcNakshatraBtn" class="btn btn-vedic" style="width: 100%;">
+                Find Nakshatra &amp; Compare
+              </button>
+            </div>
+          </div>
+
+          <div id="nkError" class="dm-error" hidden></div>
+
+          <div id="nkResult" class="dm-result" role="status" aria-live="polite" hidden>
+            <div class="dm-header">
+              <span id="nkTitle" class="dm-title"></span>
+              <span id="nkPadaPill" class="dm-pill"></span>
+              <span id="nkDashaPill" class="dm-pill dm-pill-bazi"></span>
+            </div>
+
+            <div class="nk-summary">
+              <div class="nk-stat">
+                <div class="nk-stat-label">Birth Moon Nakshatra</div>
+                <div id="nkStatName" class="nk-stat-value"></div>
+                <div id="nkStatLord" class="nk-stat-sub"></div>
+              </div>
+              <div class="nk-stat">
+                <div class="nk-stat-label">Current Mahadasha</div>
+                <div id="nkStatDasha" class="nk-stat-value"></div>
+                <div id="nkStatDashaPeriod" class="nk-stat-sub"></div>
+              </div>
+              <div class="nk-stat">
+                <div class="nk-stat-label">BaZi Day Master</div>
+                <div id="nkStatDm" class="nk-stat-value"></div>
+                <div id="nkStatDmPillar" class="nk-stat-sub"></div>
+              </div>
+            </div>
+
+            <div class="dm-forecast-label">Side-by-Side Archetypes: Your Birth Nakshatra vs. Your BaZi Day Master</div>
+            <div class="compare-grid">
+              <article class="compare-card vedic-side">
+                <span class="card-tag tag-vedic">Vedic Astrology · Nakshatra Traits</span>
+                <h4 id="nkCompareTitle"></h4>
+                <p id="nkCompareDesc"></p>
+              </article>
+
+              <article class="compare-card bazi-side">
+                <span class="card-tag tag-bazi">Chinese BaZi · Day Master Traits</span>
+                <h4 id="dmCompareTitle"></h4>
+                <p id="dmCompareDesc"></p>
+              </article>
+            </div>
+
+            <p class="dm-note">
+              Note: Calculated client-side using a simplified lunar ephemeris and Lahiri Ayanamsa (sidereal offset) for study and sharing. If your birth time falls near a Nakshatra boundary (roughly ±0.3°), verify with a full ephemeris chart.
+            </p>
+          </div>
+        </div>
+      </div>
+    </section>
+
     <section id="day-master-calculator">
       <div class="container">
         <div class="helper-box">
-          <span class="card-tag tag-vedic">Interactive Tool · 2027 Fire Goat Year (Ding Wei)</span>
+          <span class="card-tag tag-bazi">Interactive Tool · 2027 Fire Goat Year (Ding Wei)</span>
           <h2 class="section-title">BaZi Day Master Calculator</h2>
           <p class="section-sub" style="margin-bottom: 0;">
             Enter your Gregorian birth date (birth time optional) to calculate your Day Master
@@ -547,66 +720,86 @@
       selectEl.addEventListener("change", renderNote);
       renderNote();
 
-      /* BaZi Day Master Calculator (English Output) */
+      /* BaZi Day Master Data (10 Heavenly Stems) */
       const stems = [
         {
           en: "Jia Wood",
           zh: "甲木",
           stem: "甲",
+          archetype: "Jia Wood — Towering Tree",
+          traits: "Yang Wood symbolizes a tall tree growing straight toward the sky. Jia Wood natives are principled, ambitious, and naturally leadership-oriented, pushing steadily upward without shortcuts. Their core lesson is rigidity: a straight trunk bends with difficulty, so keeping flexibility alongside convictions prevents snapping under pressure.",
           forecast2027: "For Jia Wood, Ding Fire acts as Hurting Officer (expression, creativity, craft) and Wei Earth acts as Direct Wealth (steady income). Hurting Officer generating Wealth favors freelancing, founding a venture, teaching, and shipping original work. Watch for Hurting Officer clashing with authority: blunt words or head-on friction with managers and rules can backfire. Because Wei is also a Wood storage vault, you may feel bottled up and ready to erupt—write feedback down first and speak the next day."
         },
         {
           en: "Yi Wood",
           zh: "乙木",
           stem: "乙",
+          archetype: "Yi Wood — Vines & Wildflowers",
+          traits: "Yin Wood represents climbing vines and resilient flora. Flexible, diplomatic, and resourceful, Yi Wood natives excel at reading timing, building alliances, and thriving even with lean resources. Their core lesson is over-dependency: leaning too hard on others can blur your own spine, so practice owning decisions independently.",
           forecast2027: "For Yi Wood, Ding Fire is Eating God (enjoyment, culinary/aesthetic taste, creative output) and Wei Earth is Indirect Wealth (windfalls, commissions, variable upside). Eating God feeding Wealth feels gentler than Hurting Officer—doing what you love brings money along, making side projects and passion ventures strong fits. Wei also stores Yi Wood, encouraging consolidation; gather scattered income into savings, and set firm deadlines so comfort does not turn into procrastination."
         },
         {
           en: "Bing Fire",
           zh: "丙火",
           stem: "丙",
+          archetype: "Bing Fire — The Sun",
+          traits: "Yang Fire evokes open, radiant sunlight. Warm, candid, and naturally visible, Bing Fire natives bring stage presence and instinctive generosity without keeping score. Their core lesson is inconsistency and pride: enthusiasm can flare fast and fade just as quickly, so pacing and restraint help your light last.",
           forecast2027: "For Bing Fire, Ding Fire is Rob Wealth (peers, friends, rivals) and Wei Earth is Hurting Officer. Social circles, gatherings, and collaboration invites pick up, yet Rob Wealth also brings shared or diluted resources—be cautious with loans, guarantees, and joint capital. Hurting Officer in the branch sparks restlessness and desire for change; switching jobs is fine, but line up your next step before resigning out of emotion."
         },
         {
           en: "Ding Fire",
           zh: "丁火",
           stem: "丁",
+          archetype: "Ding Fire — Candle & Hearth Flame",
+          traits: "Yin Fire is focused, steady warmth rather than broad glare. Perceptive, gentle on the surface, and deeply attentive, Ding Fire natives often spot what others miss and shine as mentors or specialists. Their core lesson is mental friction: small flames flicker in drafty winds, so grounding routines keep overthinking from draining you.",
           forecast2027: "With Ding Fire on the annual stem, you meet Friend (peers, partners, strong self-identity), while Wei Earth brings Eating God (visibility and craft). It is a strong year to collaborate with like-minded people and share your expertise. Extra Friend energy can also breed stubbornness—define roles and profit splits upfront so disputes over effort do not derail a team mid-way."
         },
         {
           en: "Wu Earth",
           zh: "戊土",
           stem: "戊",
+          archetype: "Wu Earth — High Mountain",
+          traits: "Yang Earth stands like a mountain ridge or stone wall. Grounded, reliable, and built for endurance, Wu Earth natives anchor families and teams when conditions turn turbulent. Their core lesson is inertia: stability can slide into slow adaptation, so consciously updating methods is part of growth.",
           forecast2027: "For Wu Earth, Ding Fire is Direct Resource (benefactors, elders, credentials, property paperwork), supporting exams, grants, and transfers. Wei Earth is Rob Wealth, meaning people may show up wanting a share of the pie. Helpful allies are a clear upside, so separate credit and financial terms on paper before partnering rather than relying solely on goodwill."
         },
         {
           en: "Ji Earth",
           zh: "己土",
           stem: "己",
+          archetype: "Ji Earth — Fertile Garden Soil",
+          traits: "Yin Earth is accommodating, cultivating soil. Low-key, receptive, and skilled at helping others grow, Ji Earth natives absorb broad knowledge and often hold supportive roles. Their core lesson is boundaries: saying yes to everything invites quiet resentment, so reserve space to nourish yourself.",
           forecast2027: "For Ji Earth, Ding Fire is Indirect Resource (niche studies, specialized skills, metaphysics) and Wei Earth is Friend (peers and competition). It suits quiet immersion in a craft or an unconventional subject you have long wanted to study. Watch the classic Indirect Resource vs. Eating God drag—overthinking can sap momentum—so protect digestion and sleep, as pent-up stress drains more than physical work."
         },
         {
           en: "Geng Metal",
           zh: "庚金",
           stem: "庚",
+          archetype: "Geng Metal — Forged Blade & Ore",
+          traits: "Yang Metal carries decisiveness, clarity, and a code of honor. Direct and resilient under pressure, Geng Metal natives sharpen through real tests and thrive in high-stakes execution. Their core lesson is edge control: raw bluntness can create unnecessary rivals, so knowing when to sheathe the blade marks maturity.",
           forecast2027: "For Geng Metal, Ding Fire is Direct Officer (title, reputation, standards) and Wei Earth is Direct Resource (mentors and documentation). Officer generating Resource is a prime corporate combination for promotions, transfers, civil-service exams, and certifications—provided you play by the rules. Visibility is high, so minor violations or delays stand out; steady execution wins fastest."
         },
         {
           en: "Xin Metal",
           zh: "辛金",
           stem: "辛",
+          archetype: "Xin Metal — Refined Jewelry",
+          traits: "Yin Metal prizes polish, taste, and precision. Observant and self-respecting, Xin Metal natives stand out in craft, aesthetics, and exacting standards. Their core lesson is sensitivity: offhand remarks can linger, so channel scrutiny into workmanship rather than self-doubt.",
           forecast2027: "For Xin Metal, Ding Fire is Seven Killings—smelting heat bringing pressure, tough bosses, or strong rivals—while Wei Earth acts as Indirect Resource that transforms pressure into skill (Seven Killings generating Resource). It will feel demanding, yet those who endure level up noticeably. Take on high-bar projects or exams, and guard sleep early when stress spikes."
         },
         {
           en: "Ren Water",
           zh: "壬水",
           stem: "壬",
+          archetype: "Ren Water — Flowing River",
+          traits: "Yang Water is expansive, quick-minded, and drawn to big horizons. Generous and restless around trivia, Ren Water natives build momentum across networks and ideas. Their core lesson is containment: wide rivers scatter without banks, so periodic focus turns motion into lasting results.",
           forecast2027: "For Ren Water, Ding Fire is Direct Wealth and forms a Ding–Ren combination—drawing money and romance toward you—while Wei Earth is Direct Officer (commitment and standing). Men may meet steady partners (or co-buy property if married); women see strong alignment for formalizing relationships and career status. Combination can also bind you tightly, so run the numbers before signing long leases or mortgages."
         },
         {
           en: "Gui Water",
           zh: "癸水",
           stem: "癸",
+          archetype: "Gui Water — Dew & Spring",
+          traits: "Yin Water is quiet, intuitive, and deeply observant. Subtle and persistent, Gui Water natives influence situations over time without needing center stage. Their core lesson is rumination: inward currents can pool into worry, so writing plans down keeps energy moving.",
           forecast2027: "For Gui Water, Ding Fire is Indirect Wealth (larger, fluid capital and opportunities) and Wei Earth is Seven Killings (risk, pressure, competition). Wealth feeding Killings brings high upside with steep trade-offs—especially in sales, investing, or entrepreneurship. Defend first: price in the worst case before entering high-return bets, and stay alert to traffic and sports injuries."
         }
       ];
@@ -630,6 +823,15 @@
       const BASE_UTC_MS = Date.UTC(2000, 0, 1);
       const MS_PER_DAY = 86400000;
 
+      function getDayMasterByDate(year, month, day) {
+        const targetUtcMs = Date.UTC(year, month - 1, day);
+        const diffDays = Math.round((targetUtcMs - BASE_UTC_MS) / MS_PER_DAY);
+        const stemIndex = ((4 + diffDays) % 10 + 10) % 10;
+        const branchIndex = ((6 + diffDays) % 12 + 12) % 12;
+        return { info: stems[stemIndex], branch: branchesEn[branchIndex] };
+      }
+
+      /* Day Master Calculator UI */
       const birthInput = document.getElementById("birthDate");
       const calcBtn = document.getElementById("calcDayMasterBtn");
       const dmError = document.getElementById("dmError");
@@ -646,20 +848,8 @@
           dmResult.hidden = true;
           return;
         }
-
-        const parts = val.split("-").map(Number);
-        const year = parts[0];
-        const month = parts[1];
-        const day = parts[2];
-
-        const targetUtcMs = Date.UTC(year, month - 1, day);
-        const diffDays = Math.round((targetUtcMs - BASE_UTC_MS) / MS_PER_DAY);
-
-        const stemIndex = ((4 + diffDays) % 10 + 10) % 10;
-        const branchIndex = ((6 + diffDays) % 12 + 12) % 12;
-
-        const info = stems[stemIndex];
-        const branch = branchesEn[branchIndex];
+        const [year, month, day] = val.split("-").map(Number);
+        const { info, branch } = getDayMasterByDate(year, month, day);
 
         dmError.hidden = true;
         dmTitle.textContent = info.en + " (" + info.zh + ")";
@@ -671,6 +861,224 @@
       calcBtn.addEventListener("click", calculateDayMaster);
       birthInput.addEventListener("change", function () {
         if (birthInput.value) calculateDayMaster();
+      });
+
+      /* 27 Nakshatras & Vimshottari Dasha Data */
+      const dashaOrder = [
+        { en: "Ketu", years: 7 },
+        { en: "Venus (Shukra)", years: 20 },
+        { en: "Sun (Surya)", years: 6 },
+        { en: "Moon (Chandra)", years: 10 },
+        { en: "Mars (Mangala)", years: 7 },
+        { en: "Rahu", years: 18 },
+        { en: "Jupiter (Guru)", years: 16 },
+        { en: "Saturn (Shani)", years: 19 },
+        { en: "Mercury (Budha)", years: 17 }
+      ];
+
+      const nakshatras = [
+        { name: "Ashwini", desc: "High-energy, fast-moving, and keen on keeping their home clean and orderly. Rules vehicles and swift travel, paired with an upbeat, sharp mind, philosophical curiosity, and a protective streak." },
+        { name: "Bharani", desc: "Commercial instincts and natural group leadership rather than blending into the background. Known for emotional intensity, strong influence, loyalty to promises, and occasional sleep disruption." },
+        { name: "Krittika", desc: "Fiery, creative, and deeply ambitious with an intuitive sense of destiny. Associated with sharp commerce, public recognition, generous impulses, and strong willpower." },
+        { name: "Rohini", desc: "Articulate, magnetic, and drawn to craft, agriculture, and aesthetics. Analytical in checking details, warm in relationships, and oriented toward steady prosperity and charity." },
+        { name: "Mrigashira", desc: "Sturdy, observant, and inclined toward music, drama, and travel. Can be cautious or critical under stress, yet disciplined, hardworking, and capable of strong team management." },
+        { name: "Ardra", desc: "Composed in storms, resilient, and drawn to foreign places, research, and reform. Carries intensity, debate skills, and a drive for justice alongside periods of sharp testing." },
+        { name: "Punarvasu", desc: "Cultured, helpful, and resilient through cycles of trial and renewal. Warm in speech and hospitality, with a mind that stays alert to boundaries and meaning." },
+        { name: "Pushya", desc: "Nurturing, principled, and respected for wisdom and steadiness. Combines devotion, charitable instincts, disciplined study, and a preference for comfort and routine." },
+        { name: "Ashlesha", desc: "Restless explorer energy with sharp intuition, musical/artistic leanings, and fierce loyalty to elders. Benefits from pacing stamina and protecting midlife balance." },
+        { name: "Magha", desc: "Proud, lineage-aware, and drawn to status, pilgrimage, and visible achievement. Thrives best when channeling authority and heritage rather than working in isolation." },
+        { name: "Purva Phalguni", desc: "Charismatic, expressive, and socially fluent with a taste for craft, etiquette, and public influence. Direct and lively, with occasional sharp edges in speech." },
+        { name: "Uttara Phalguni", desc: "Generous, patient, and straightforward with an executive aura. Values fairness, family standards, and earning reputation through competence." },
+        { name: "Hasta", desc: "Dexterous, diplomatic, and commercially sharp with strong self-direction. Often builds wealth through skill, adaptability, and practical problem-solving over time." },
+        { name: "Chitra", desc: "Strategic, youthful in bearing, and skilled at shaping form and politics. Combines quiet thrift, discerning taste, and long-range foresight." },
+        { name: "Swati", desc: "Independent, adaptable, and drawn to trade, diplomacy, and freedom. Strong desire for recognition and movement, balanced best by clear commitments." },
+        { name: "Vishakha", desc: "Focused, ritual-minded, and determined toward a chosen goal. Can feel restless or dissatisfied until a meaningful target locks in." },
+        { name: "Anuradha", desc: "Devoted, resilient, and adept at partnerships, arts, and cross-border work. Often overcomes early hurdles to build lasting standing and property." },
+        { name: "Jyeshtha", desc: "Courageous, protective, and commanding in tight circles. Sharp-tongued under pressure, with strong organizational grit and self-reliance." },
+        { name: "Mula", desc: "Investigative, philosophical, and driven to uncover root causes. Independent and practical, turning hard-won insight into steady material footing." },
+        { name: "Purva Ashadha", desc: "Proud, persuasive, and able to rally crowds. Combines warmth, idealism, and strong physical drive with a love of refined living." },
+        { name: "Uttara Ashadha", desc: "Endurance-driven and selective with trust. Once committed, pushes relentlessly; earns respect through integrity, service, and long-term alliances." },
+        { name: "Shravana", desc: "Attentive, scholarly, and drawn to sacred texts, counsel, and partnership. Cautious in movement and reputation, with a preference for meaningful depth." },
+        { name: "Dhanishta", desc: "Rhythmic, resourceful, and gifted in music, strategy, and marketing. Weighs spending carefully and blends ambition with philosophical inquiry." },
+        { name: "Shatabhisha", desc: "Bold, unconventional, and truth-seeking with a streak of secrecy. Independent and inventive, though prone to over-wandering or mixed signals." },
+        { name: "Purva Bhadrapada", desc: "Disciplined in craft and intense in focus. Charismatic under pressure, capable of turning unconventional ideas into lasting influence." },
+        { name: "Uttara Bhadrapada", desc: "Compassionate, wise, and oriented toward ethical mastery. Often prospers far from home and anchors harmonious long-term relationships." },
+        { name: "Revati", desc: "Kind-hearted, perceptive, and guided by strong inner principles. Gentle in demeanor yet firm on core values, with a generous, service-minded spirit." }
+      ];
+
+      function toJulianDay(utcMs) {
+        return utcMs / 86400000 + 2440587.5;
+      }
+
+      function norm360(deg) {
+        return ((deg % 360) + 360) % 360;
+      }
+
+      function getMoonTropicalLon(jd) {
+        const d = jd - 2451545.0;
+        const T = d / 36525.0;
+        const rad = Math.PI / 180;
+
+        const Lp = norm360(218.3164477 + 481267.88123421 * T);
+        const D  = norm360(297.8501921 + 445267.1114034 * T);
+        const M  = norm360(357.5291092 + 35999.0502909 * T);
+        const Mp = norm360(134.9633964 + 477198.8675055 * T);
+        const F  = norm360(93.2720950  + 483202.0175233 * T);
+
+        const lon = Lp
+          + 6.288774 * Math.sin(Mp * rad)
+          + 1.274027 * Math.sin((2 * D - Mp) * rad)
+          + 0.658314 * Math.sin(2 * D * rad)
+          + 0.213618 * Math.sin(2 * Mp * rad)
+          - 0.185116 * Math.sin(M * rad)
+          - 0.114332 * Math.sin(2 * F * rad)
+          + 0.058793 * Math.sin((2 * D - 2 * Mp) * rad)
+          + 0.057066 * Math.sin((2 * D - M - Mp) * rad)
+          + 0.053322 * Math.sin((2 * D + Mp) * rad)
+          + 0.045758 * Math.sin((2 * D - M) * rad)
+          - 0.040923 * Math.sin((M - Mp) * rad)
+          - 0.034720 * Math.sin(D * rad)
+          - 0.030383 * Math.sin((M + Mp) * rad)
+          + 0.015327 * Math.sin((2 * D - 2 * F) * rad)
+          - 0.012528 * Math.sin((Mp + 2 * F) * rad)
+          + 0.010980 * Math.sin((Mp - 2 * F) * rad)
+          + 0.010675 * Math.sin((4 * D - Mp) * rad)
+          + 0.010034 * Math.sin(3 * Mp * rad);
+
+        return norm360(lon);
+      }
+
+      function getLahiriAyanamsa(jd) {
+        const T = (jd - 2451545.0) / 36525.0;
+        return 23.8530556 + 1.3960417 * T;
+      }
+
+      function getCurrentDasha(nakIndex, fracElapsedInNak, birthUtcMs) {
+        const startLordIdx = nakIndex % 9;
+        const firstDashaYears = dashaOrder[startLordIdx].years;
+        const remainingFirstYears = firstDashaYears * (1 - fracElapsedInNak);
+
+        const nowUtcMs = Date.now();
+        const ageYears = (nowUtcMs - birthUtcMs) / (365.2425 * 86400000);
+
+        let cursorYears = 0;
+        let idx = startLordIdx;
+
+        if (ageYears < remainingFirstYears) {
+          const endYear = new Date(birthUtcMs + remainingFirstYears * 365.2425 * 86400000).getUTCFullYear();
+          const startYear = new Date(birthUtcMs).getUTCFullYear();
+          return {
+            lord: dashaOrder[idx],
+            startYear,
+            endYear,
+            yearsLeft: (remainingFirstYears - ageYears).toFixed(1)
+          };
+        }
+
+        cursorYears = remainingFirstYears;
+        idx = (idx + 1) % 9;
+
+        for (let i = 0; i < 18; i++) {
+          const dur = dashaOrder[idx].years;
+          if (ageYears < cursorYears + dur) {
+            const startYear = new Date(birthUtcMs + cursorYears * 365.2425 * 86400000).getUTCFullYear();
+            const endYear = new Date(birthUtcMs + (cursorYears + dur) * 365.2425 * 86400000).getUTCFullYear();
+            return {
+              lord: dashaOrder[idx],
+              startYear,
+              endYear,
+              yearsLeft: (cursorYears + dur - ageYears).toFixed(1)
+            };
+          }
+          cursorYears += dur;
+          idx = (idx + 1) % 9;
+        }
+        return { lord: dashaOrder[idx], startYear: "", endYear: "", yearsLeft: "" };
+      }
+
+      /* Nakshatra Finder UI */
+      const nkDateInput = document.getElementById("nkBirthDate");
+      const nkTimeInput = document.getElementById("nkBirthTime");
+      const nkTzSelect = document.getElementById("nkTimezone");
+      const nkBtn = document.getElementById("calcNakshatraBtn");
+      const nkError = document.getElementById("nkError");
+      const nkResult = document.getElementById("nkResult");
+
+      const nkTitle = document.getElementById("nkTitle");
+      const nkPadaPill = document.getElementById("nkPadaPill");
+      const nkDashaPill = document.getElementById("nkDashaPill");
+      const nkStatName = document.getElementById("nkStatName");
+      const nkStatLord = document.getElementById("nkStatLord");
+      const nkStatDasha = document.getElementById("nkStatDasha");
+      const nkStatDashaPeriod = document.getElementById("nkStatDashaPeriod");
+      const nkStatDm = document.getElementById("nkStatDm");
+      const nkStatDmPillar = document.getElementById("nkStatDmPillar");
+      const nkCompareTitle = document.getElementById("nkCompareTitle");
+      const nkCompareDesc = document.getElementById("nkCompareDesc");
+      const dmCompareTitle = document.getElementById("dmCompareTitle");
+      const dmCompareDesc = document.getElementById("dmCompareDesc");
+
+      function calculateNakshatra() {
+        const dateVal = nkDateInput.value;
+        if (!dateVal) {
+          nkError.textContent = "Please select a birth date first.";
+          nkError.hidden = false;
+          nkResult.hidden = true;
+          return;
+        }
+
+        const timeVal = nkTimeInput.value || "12:00";
+        const tzOffsetHours = parseFloat(nkTzSelect.value) || 8;
+
+        const [year, month, day] = dateVal.split("-").map(Number);
+        const [hour, minute] = timeVal.split(":").map(Number);
+
+        const localMs = Date.UTC(year, month - 1, day, hour, minute, 0);
+        const utcMs = localMs - tzOffsetHours * 3600000;
+        const jd = toJulianDay(utcMs);
+
+        const tropLon = getMoonTropicalLon(jd);
+        const ayanamsa = getLahiriAyanamsa(jd);
+        const sidLon = norm360(tropLon - ayanamsa);
+
+        const nakSpan = 360 / 27;
+        const nakIndex = Math.floor(sidLon / nakSpan);
+        const degInNak = sidLon - nakIndex * nakSpan;
+        const fracElapsed = degInNak / nakSpan;
+        const pada = Math.floor(fracElapsed * 4) + 1;
+
+        const nak = nakshatras[nakIndex];
+        const lord = dashaOrder[nakIndex % 9];
+        const dasha = getCurrentDasha(nakIndex, fracElapsed, utcMs);
+
+        const { info: dmInfo, branch: dmBranch } = getDayMasterByDate(year, month, day);
+
+        nkError.hidden = true;
+        nkTitle.textContent = nak.name + " Nakshatra";
+        nkPadaPill.textContent = "Pada " + pada;
+        nkDashaPill.textContent = "Current Dasha: " + dasha.lord.en;
+
+        nkStatName.textContent = nak.name + " (Pada " + pada + ")";
+        nkStatLord.textContent = "Ruled by " + lord.en + " · Sidereal " + sidLon.toFixed(1) + "°";
+
+        nkStatDasha.textContent = dasha.lord.en;
+        nkStatDashaPeriod.textContent = dasha.startYear + "–" + dasha.endYear + " (~" + dasha.yearsLeft + " yrs left)";
+
+        nkStatDm.textContent = dmInfo.en + " (" + dmInfo.zh + ")";
+        nkStatDmPillar.textContent = "Day Pillar: " + dmInfo.en.split(" ")[0] + " " + dmBranch.en + " (" + dmInfo.stem + dmBranch.zh + ")";
+
+        nkCompareTitle.textContent = nak.name + " — Vedic Nakshatra";
+        nkCompareDesc.textContent = nak.desc;
+
+        dmCompareTitle.textContent = dmInfo.archetype + " — BaZi Day Master";
+        dmCompareDesc.textContent = dmInfo.traits;
+
+        nkResult.hidden = false;
+      }
+
+      nkBtn.addEventListener("click", calculateNakshatra);
+      nkDateInput.addEventListener("change", function () {
+        if (nkDateInput.value) calculateNakshatra();
       });
     })();
   </script>
